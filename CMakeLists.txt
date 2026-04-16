@@ -82,6 +82,9 @@ add_executable(test_benchmark tests/test_benchmark.cpp)
 add_executable(test_fuzz tests/test_fuzz.cpp)
 add_executable(test_crossplatform tests/test_crossplatform.cpp)
 add_executable(test_security tests/test_security.cpp)
+add_executable(test_audio_enum_sync tests/test_audio_enum_sync.cpp)
+target_include_directories(test_audio_enum_sync PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/src)
+target_compile_definitions(test_audio_enum_sync PRIVATE ENABLE_AUDIO=0)
 
 add_test(NAME AudioTests COMMAND test_audio)
 add_test(NAME AudioIntegrationTests COMMAND test_audio_integration)
@@ -105,6 +108,7 @@ add_test(NAME BenchmarkTests COMMAND test_benchmark)
 add_test(NAME FuzzTests COMMAND test_fuzz)
 add_test(NAME CrossPlatformTests COMMAND test_crossplatform)
 add_test(NAME SecurityTests COMMAND test_security)
+add_test(NAME AudioEnumSyncTests COMMAND test_audio_enum_sync)
 
 # Custom test target
 add_custom_target(test COMMENT "Run all tests"

@@ -416,6 +416,19 @@ test_security/fast:
 .PHONY : test_security/fast
 
 #=============================================================================
+# Target rules for targets named test_audio_enum_sync
+
+# Build rule for target.
+test_audio_enum_sync: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_audio_enum_sync
+.PHONY : test_audio_enum_sync
+
+# fast build rule for target.
+test_audio_enum_sync/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_audio_enum_sync.dir/build.make CMakeFiles/test_audio_enum_sync.dir/build
+.PHONY : test_audio_enum_sync/fast
+
+#=============================================================================
 # Target rules for targets named test
 
 # Build rule for target.
@@ -619,6 +632,30 @@ tests/test_audio_benchmark.s: tests/test_audio_benchmark.cpp.s
 tests/test_audio_benchmark.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_audio_benchmark.dir/build.make CMakeFiles/test_audio_benchmark.dir/tests/test_audio_benchmark.cpp.s
 .PHONY : tests/test_audio_benchmark.cpp.s
+
+tests/test_audio_enum_sync.o: tests/test_audio_enum_sync.cpp.o
+.PHONY : tests/test_audio_enum_sync.o
+
+# target to build an object file
+tests/test_audio_enum_sync.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_audio_enum_sync.dir/build.make CMakeFiles/test_audio_enum_sync.dir/tests/test_audio_enum_sync.cpp.o
+.PHONY : tests/test_audio_enum_sync.cpp.o
+
+tests/test_audio_enum_sync.i: tests/test_audio_enum_sync.cpp.i
+.PHONY : tests/test_audio_enum_sync.i
+
+# target to preprocess a source file
+tests/test_audio_enum_sync.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_audio_enum_sync.dir/build.make CMakeFiles/test_audio_enum_sync.dir/tests/test_audio_enum_sync.cpp.i
+.PHONY : tests/test_audio_enum_sync.cpp.i
+
+tests/test_audio_enum_sync.s: tests/test_audio_enum_sync.cpp.s
+.PHONY : tests/test_audio_enum_sync.s
+
+# target to generate assembly for a file
+tests/test_audio_enum_sync.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_audio_enum_sync.dir/build.make CMakeFiles/test_audio_enum_sync.dir/tests/test_audio_enum_sync.cpp.s
+.PHONY : tests/test_audio_enum_sync.cpp.s
 
 tests/test_audio_integration.o: tests/test_audio_integration.cpp.o
 .PHONY : tests/test_audio_integration.o
@@ -1089,6 +1126,7 @@ help:
 	@echo "... test_ai"
 	@echo "... test_audio"
 	@echo "... test_audio_benchmark"
+	@echo "... test_audio_enum_sync"
 	@echo "... test_audio_integration"
 	@echo "... test_benchmark"
 	@echo "... test_boss"
@@ -1132,6 +1170,9 @@ help:
 	@echo "... tests/test_audio_benchmark.o"
 	@echo "... tests/test_audio_benchmark.i"
 	@echo "... tests/test_audio_benchmark.s"
+	@echo "... tests/test_audio_enum_sync.o"
+	@echo "... tests/test_audio_enum_sync.i"
+	@echo "... tests/test_audio_enum_sync.s"
 	@echo "... tests/test_audio_integration.o"
 	@echo "... tests/test_audio_integration.i"
 	@echo "... tests/test_audio_integration.s"

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WHAT'S HIDING IN THERE - Station Debris</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: monospace;
+      color: #fff;
+    }
+    #game-container {
+      position: relative;
+      width: 100%;
+      max-width: 1024px;
+      aspect-ratio: 4/3;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    #loading {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 18px;
+      color: #0f0;
+      text-align: center;
+      z-index: 10;
+    }
+    #loading .blink {
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+    #controls-hint {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #666;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div id="game-container">
+    <div id="loading">
+      <div>SYSTEM DIAGNOSTIC...</div>
+      <div class="blink">LOADING GAME DATA...</div>
+    </div>
+    <canvas id="canvas"></canvas>
+  </div>
+  <div id="controls-hint">
+    W/↑ Thrust &nbsp; A/← Left &nbsp; D/→ Right &nbsp; SPACE Shoot &nbsp; P Pause &nbsp; ESC Menu
+  </div>
+
+  <script>
+    var Module = {
+      canvas: document.getElementById('canvas'),
+      onRuntimeInitialized: function() {
+        var loading = document.getElementById('loading');
+        if (loading) loading.style.display = 'none';
+      }
+    };
+  </script>
+  {{{ SCRIPT }}}
+</body>
+</html>
